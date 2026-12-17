@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Diary: a local-first voice and text journal</title>
+<meta name="description" content="AI Diary is a private voice and text journal that runs on your own machine. Entries are saved first. Nothing is analysed while you write. Afterwards a coach asks questions.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f3fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f1f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://johannesrabauer.github.io/ai-journal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Diary">
+<meta property="og:title" content="AI Diary: write or speak first, reflect afterwards">
+<meta property="og:description" content="A private voice and text journal that runs on your own machine. No telemetry, no external fonts or CDNs.">
+<meta property="og:url" content="https://johannesrabauer.github.io/ai-journal/">
+<meta property="og:image" content="https://johannesrabauer.github.io/ai-journal/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Diary start page in the dark theme with the record button">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand" href="#top" aria-label="AI Diary, top of page">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5Z"/><path d="M16 8 2 22M17.5 15H9"/></g></svg></span>
+      <span>AI Diary</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="site-nav">
+        <li><a href="#idea">Idea</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#run">Run it</a></li>
+        <li><a class="site-nav-repo" href="https://github.com/JohannesRabauer/ai-journal">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" id="top">
+  <p class="eyebrow">Local-first voice and text journal</p>
+  <h1>AI Diary</h1>
+  <p class="lead">Write or speak first. Nothing is analysed while you write. Afterwards a coach asks you questions, on your own machine.</p>
+  <div class="actions">
+    <a class="button button-primary" href="https://github.com/JohannesRabauer/ai-journal">View the code on GitHub</a>
+    <a class="button" href="#run">Run it locally</a>
+  </div>
+  <p class="status-chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span>No telemetry. No external fonts or CDNs.</span></p>
+  <figure class="shot shot-hero">
+    <picture>
+      <source srcset="assets/today-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="assets/today-speak.webp" width="1280" height="800" alt="The Today page of AI Diary: a greeting, a switch between Speak and Write, a large round record button and one entry from earlier today.">
+    </picture>
+  </figure>
+</section>
+
+<section class="wrap section" id="idea" aria-labelledby="idea-title">
+  <p class="eyebrow">The idea</p>
+  <h2 id="idea-title">Two stages, kept apart</h2>
+  <p class="section-lead">Capture and reflection are separate steps. The app waits until you say the entry is finished.</p>
+  <div class="stages">
+    <article class="card stage">
+      <p class="chip chip-ember">Stage 1: capture</p>
+      <h3>Your words first</h3>
+      <p>You write or speak. The entry is saved the moment it exists, before any AI touches it. While you record or type, no AI output is generated, shown or spoken.</p>
+      <p>If transcription or a model fails later, the text and the audio are still there.</p>
+    </article>
+    <article class="card stage">
+      <p class="chip">Stage 2: reflection</p>
+      <h3>Questions afterwards</h3>
+      <p>When you finish an entry you can choose to reflect on it. A coach then asks a few open questions about what you wrote. It never starts on its own.</p>
+      <p>From there you can keep what you learned as review cards and look back on the week.</p>
+    </article>
+  </div>
+  <figure class="shot">
+    <img src="assets/today-write.webp" width="1280" height="860" loading="lazy" alt="Writing an entry: the Write tab with a large text area holding a few sentences, the note 'Saved automatically while you write' and a Finish entry button.">
+    <figcaption>Writing an entry. The draft saves itself; the only button is “Finish entry”.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap section" id="features" aria-labelledby="features-title">
+  <p class="eyebrow">Features</p>
+  <h2 id="features-title">What is in it</h2>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Speak or write</h3>
+      <p>Record with one tap. You see a live waveform and the elapsed time, and you can pause and resume. Audio is uploaded in chunks while you talk, so a reloaded tab does not lose the recording.</p>
+      <p>Voice entries are transcribed by faster-whisper in German or English. You read and correct the transcript before you finish the entry. Text entries are saved as drafts while you type.</p>
+    </div>
+    <figure class="shot shot-phone">
+      <img src="assets/phone-today.webp" width="780" height="1688" loading="lazy" alt="AI Diary on a phone-size screen: greeting, Speak and Write switch, record button, and a bottom navigation bar with Today, Journal, Remember, Thinking Gym and Week.">
+    </figure>
+  </article>
+
+  <article class="feature feature-flip">
+    <div class="feature-text">
+      <h3>Journal</h3>
+      <p>All entries, grouped by day with the newest first. Search them, or filter for voice entries and for entries you reflected on.</p>
+      <p>Each entry can be edited, and its audio can be deleted on its own.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/journal.webp" width="1280" height="800" loading="lazy" alt="The Journal page: a search field, filters All, Voice and Reflected, and entries grouped under Today, Yesterday and Tuesday. One entry carries a Reflection badge.">
+    </figure>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>A coach that asks</h3>
+      <p>The coach opens with two or three open questions about the entry and asks them one at a time. It explains or gives an opinion only when you ask for one. It does not praise, score or diagnose.</p>
+      <p>Answer by text or by voice. Pause a conversation and pick it up later. With Piper running, the questions can be read aloud.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/coach.webp" width="1280" height="800" loading="lazy" alt="The Reflect page: a conversation in which the coach asks a question about the entry, the user answers, and the coach asks a follow-up question.">
+    </figure>
+  </article>
+
+  <article class="feature feature-flip">
+    <div class="feature-text">
+      <h3>Remember</h3>
+      <p>From a finished entry or a conversation you can extract learnings. The model proposes cards. Nothing is kept until you approve, edit or discard each one.</p>
+      <p>Approved cards come back for review on an SM-2 schedule that starts at 1, 3, 7, 14 and 30 days. The answer and its source stay hidden until you have tried. Short lessons on memory techniques open as you use the page.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/memory.webp" width="1280" height="800" loading="lazy" alt="The Remember page: two cards due today. The first card shows only its question, an optional answer field and the button 'Show answer and source'.">
+    </figure>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Thinking Gym</h3>
+      <p>Exercises of five to ten minutes in seven categories: assumption check, perspective shift, reframing, decision review, second-order thinking, bias spotting and explain it simply.</p>
+      <p>All of them work without AI from a built-in library. When a model is available, an exercise can start from something you wrote.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/gym.webp" width="1280" height="800" loading="lazy" alt="The Thinking Gym page: seven category tiles such as Assumption check, Perspective shift and Reframing, and a 'Surprise me' button.">
+    </figure>
+  </article>
+
+  <article class="feature feature-flip">
+    <div class="feature-text">
+      <h3>Week</h3>
+      <p>A look back at one calendar week, created only when you ask for it. It lists recurring themes with links to the entries, quotes in your own words, open threads, what you learned, noticed patterns and one question for next week.</p>
+      <p>You can edit it, create it again or delete it.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/weekly.webp" width="1280" height="800" loading="lazy" alt="The Week page for week 51: a week picker and three recurring themes, each with a short description and links to the entries it comes from.">
+    </figure>
+  </article>
+
+  <div class="card leaves-out">
+    <h3>What it leaves out</h3>
+    <p>No streaks, points, levels, mood ratings or wellbeing scores. No medical or psychological claims. The interface comes in German and English and follows your system's light or dark setting.</p>
+  </div>
+  <p class="note">The screenshots show fictional demo entries. The coach questions, cards and weekly texts in them are scripted sample output, not the answers of a live model.</p>
+</section>
+
+<section class="wrap section" id="privacy" aria-labelledby="privacy-title">
+  <p class="eyebrow">Privacy</p>
+  <h2 id="privacy-title">Your journal stays on your machine</h2>
+  <p class="section-lead">In the two local profiles, all data and all AI run on your own hardware.</p>
+  <ul class="privacy-list">
+    <li class="card"><h3>No telemetry</h3><p>No analytics and no crash reporting. Logs never contain journal content: no entry text, transcripts, prompts, model output or audio.</p></li>
+    <li class="card"><h3>No external fonts or CDNs</h3><p>The app serves everything itself and uses system fonts. This page follows the same rule.</p></li>
+    <li class="card"><h3>One-time model downloads</h3><p>The only outbound connections are model downloads from the Ollama registry and Hugging Face while a model is missing. After that you can disconnect the machine.</p></li>
+    <li class="card"><h3>Localhost only</h3><p>The backend binds to <code>127.0.0.1</code> by default. In the compose setup Ollama, Whisper and Piper publish no port at all.</p></li>
+    <li class="card"><h3>Export and delete</h3><p>Export everything as a zip from Settings. Delete everything, including audio and embeddings, by typing a confirmation phrase.</p></li>
+    <li class="card"><h3>Plain storage</h3><p>Entries, conversations and cards live in one embedded H2 database file. Recordings are files in a folder next to it. Backup means copying that folder.</p></li>
+  </ul>
+  <div class="caveat" role="note">
+    <h3>The one exception: <code>lite-cloud</code></h3>
+    <p>A third profile exists for the Raspberry Pi 3, which cannot run the models. In it your entry text and audio are sent to the OpenAI API. It is never the default. It needs a separate build, an API key and an explicit consent setting, and it shows a permanent banner on every page.</p>
+    <p>Not in version 1: accounts, sync between devices and encryption at rest. Details are in <a href="https://github.com/JohannesRabauer/ai-journal/blob/main/docs/PRIVACY.md">docs/PRIVACY.md</a>.</p>
+  </div>
+</section>
+
+<section class="wrap section" id="run" aria-labelledby="run-title">
+  <p class="eyebrow">Run it</p>
+  <h2 id="run-title">Three ways to run it</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Profiles">
+    <table>
+      <thead><tr><th scope="col">Profile</th><th scope="col">For</th><th scope="col">AI</th><th scope="col">Data leaves the device?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A: docker compose</th><td>a PC or server with Docker</td><td>local: Ollama, Whisper, Piper</td><td>no</td></tr>
+        <tr><th scope="row">B: plain Java</th><td>development, or your own services</td><td>local, run by you</td><td>no</td></tr>
+        <tr><th scope="row">C: <code>lite-cloud</code></th><td>Raspberry Pi 3 (1 GB)</td><td>OpenAI API</td><td><strong>yes</strong>, text and audio</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="run-grid">
+    <article class="card run">
+      <h3>Profile A: docker compose</h3>
+      <p>Needs Docker with Compose, about 8 GB RAM and about 8 GB disk for models.</p>
+      <pre tabindex="0" aria-label="Commands for profile A"><code>git clone https://github.com/JohannesRabauer/ai-journal.git
+cd ai-journal
+mkdir -p data/audio data/tts-cache data/whisper data/piper data/ollama
+docker compose --profile cpu up --build -d</code></pre>
+      <p>Then open <code>http://127.0.0.1:8080</code>. The first start downloads the models. Use <code>--profile gpu</code> instead of <code>cpu</code> with an NVIDIA GPU. For spoken questions add <code>--profile tts</code> and set <code>JOURNAL_TTS_PROVIDER=piper</code> in <code>.env</code>. On Windows PowerShell you can skip the <code>mkdir</code> line.</p>
+    </article>
+    <article class="card run">
+      <h3>Profile B: plain Java</h3>
+      <p>Needs JDK 25. You run Ollama, a Whisper service and optionally Piper yourself. The database is embedded, so no Docker is needed.</p>
+      <pre tabindex="0" aria-label="Commands for profile B"><code>ollama pull qwen3:1.7b qwen3-embedding:0.6b
+sh scripts/run-backend.sh        # Linux, macOS
+scripts\run-backend.ps1          # Windows PowerShell</code></pre>
+      <p>The script builds on the first run. Then open <code>http://127.0.0.1:8080</code>. One process serves the pages and the API.</p>
+    </article>
+  </div>
+  <p class="note">Every setting, and the Raspberry Pi guide for profile C, are in the <a href="https://github.com/JohannesRabauer/ai-journal#readme">README</a>.</p>
+</section>
+
+<section class="wrap section" id="stack" aria-labelledby="stack-title">
+  <p class="eyebrow">Tech stack</p>
+  <h2 id="stack-title">One Java process plus local AI services</h2>
+  <p class="section-lead">The backend serves the REST API and the server-rendered pages. There is no separate frontend process and no UI framework. Every AI capability sits behind an interface and is chosen by configuration.</p>
+  <ul class="stack">
+    <li><strong>Java 25</strong><span>language and runtime</span></li>
+    <li><strong>Quarkus</strong><span>backend and REST API</span></li>
+    <li><strong>Qute</strong><span>server-rendered pages with small browser modules</span></li>
+    <li><strong>H2</strong><span>embedded file database, also holds the embeddings</span></li>
+    <li><strong>Ollama</strong><span>chat model and embeddings</span></li>
+    <li><strong>faster-whisper</strong><span>speech to text</span></li>
+    <li><strong>Piper</strong><span>optional speech output</span></li>
+  </ul>
+</section>
+
+<section class="wrap section" id="video" aria-labelledby="video-title">
+  <p class="eyebrow">Video</p>
+  <h2 id="video-title">See it on YouTube</h2>
+  <a class="video" href="https://youtu.be/jhYBKTjFcDs" rel="noopener">
+    <span class="video-thumb">
+      <img src="assets/card.webp" width="960" height="540" loading="lazy" alt="">
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+    </span>
+    <span class="video-text"><strong>Watch the video about AI Diary</strong><span>Opens youtube.com. Nothing from YouTube is loaded on this page.</span></span>
+  </a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <p>AI Diary is a project by <a href="https://rabauer.dev">Johannes Rabauer</a>.</p>
+    <ul>
+      <li><a href="https://github.com/JohannesRabauer/ai-journal">Source on GitHub</a></li>
+      <li><a href="https://youtu.be/jhYBKTjFcDs">Video</a></li>
+      <li><a href="https://rabauer.dev">rabauer.dev</a></li>
+    </ul>
+    <p class="footer-fine">This page sets no cookies and loads nothing from other servers.</p>
+  </div>
+</footer>
+</body>
+</html>
